@@ -1,11 +1,11 @@
 <?php
-// session_start() har us page ke sab se upar likhna zaroori hai jahan session use ho.
+// NAYI CHEEZ (Roman Urdu): session_start() har us page ke sab se upar likhna zaroori hai jahan session use ho.
 // Session ek yaadasht hai jo server par rehti hai: isse website ko pata rehta hai ke user login hai.
-// (HTTP har request ko nayi samajhta hai, session ke baghair website bhool jati hai ke aap login ho chuke hain.)
 session_start();
 require_once 'db.php';
 
-// Agar user pehle se login hai to dobara login page dikhane ki zarurat nahi
+// Agar user pehle se login hai to dobara login page dikhane ki zarurat nahi.
+// dashboard.php (router) khud role dekh kar sahi dashboard par bhej dega.
 if (isset($_SESSION['user_id'])) {
     header("Location: dashboard.php");
     exit();
@@ -22,8 +22,7 @@ if (isset($_POST['btn'])) {
         $error = "Please fill all fields..";
     }
     else {
-        // Prepared statement (register.php mein detail likhi hai).
-        // Hum email se user dhoondte hain, password query mein compare nahi karte.
+        // Prepared statement: email se user dhoondte hain, password query mein compare nahi karte.
         $stmt = mysqli_prepare($con, "SELECT id, full_name, email, role, password FROM users WHERE email = ?");
         mysqli_stmt_bind_param($stmt, "s", $email);
         mysqli_stmt_execute($stmt);
@@ -32,25 +31,24 @@ if (isset($_POST['btn'])) {
         mysqli_stmt_bind_result($stmt, $id, $fname, $mail, $role, $hash);
 
         // password_verify() user ke likhe password ko database wale hash se match karta hai.
-        // Password_hash se bana hash wapis nahi khulta, is liye "==" se compare nahi kar sakte.
+        // Hash wapis password nahi banta, is liye "==" se compare nahi kar sakte.
         if (mysqli_stmt_fetch($stmt) && password_verify($pass, $hash)) {
 
-            // Naya session id banaya ha taake session chori hone ka khatra kam ho.
+            // Naya session id bana dete hain taake session chori hone ka khatra kam ho.
             session_regenerate_id(true);
 
-            // $_SESSION mein user ki info save karte hain jo dashboard par kaam aayegi
+            // $_SESSION mein user ki info save karte hain jo baaqi pages par kaam aayegi
             $_SESSION['user_id'] = $id;
             $_SESSION['name']    = $fname;
             $_SESSION['email']   = $mail;
             $_SESSION['role']    = $role;
 
-            // header("Location: ...") user ko dusre page par bhej deta hai.
-            // exit() zaroori hai taake uske baad ka code na chale.
+            // header("Location: ...") user ko dusre page par bhej deta hai, exit() uske baad ka code rok deta hai.
             header("Location: dashboard.php");
             exit();
         }
         else {
-            // Jaan boojh kar ek hi message: email ghalat ho ya password, hacker ko pata na chale ke kya sahi tha
+            // Jaan boojh kar ek hi message: hacker ko pata na chale ke email sahi tha ya password.
             $error = "Invalid email or password..";
         }
     }
