@@ -61,6 +61,17 @@ if (isset($_POST['btn'])) {
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <link rel="stylesheet" href="style.css">
 </head>
+<script>
+window.addEventListener('pageshow', function () {
+    const email = document.getElementById('email');
+    const password = document.getElementById('password');
+    const showPass = document.getElementById('showPass');
+
+    email.value = '';
+    password.value = '';
+    showPass.checked = false;
+});
+</script>
 <body>
 
 <div class="box" id="loginBox">
@@ -71,13 +82,13 @@ if (isset($_POST['btn'])) {
         <div class="msg-error"><?php echo $error; ?></div>
     <?php } ?>
 
-    <form action="" method="POST" id="loginForm">
+    <form action="" method="POST" id="loginForm" autocomplete="off">
 
         <label for="email">Email</label>
-        <input type="email" name="email" id="email" required>
+        <input type="email" name="email" id="email" autocomplete="off" required>
 
         <label for="password">Password</label>
-        <input type="password" name="password" id="password" class="pass-field" required>
+        <input type="password" name="password" id="password" class="pass-field" autocomplete="off" required>
 
         <label class="show-pass"><input type="checkbox" id="showPass"> Show Password</label>
 
@@ -88,5 +99,6 @@ if (isset($_POST['btn'])) {
 </div>
 
 <script src="script.js"></script>
+
 </body>
 </html>
