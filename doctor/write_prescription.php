@@ -98,7 +98,7 @@ if (isset($_POST['btn'])) {
             <label for="diagnosis">Diagnosis</label>
             <input type="text" name="diagnosis" id="diagnosis" maxlength="255" value="<?php echo isset($_POST['diagnosis']) ? htmlspecialchars($_POST['diagnosis']) : ''; ?>" required>
 
-            <label for="medicines">Medicines (ek line mein ek medicine)</label>
+            <label for="medicines">Medicines (One per line)</label>
             <textarea name="medicines" id="medicines" required><?php echo isset($_POST['medicines']) ? htmlspecialchars($_POST['medicines']) : ''; ?></textarea>
 
             <label for="notes">Notes / Advice (optional)</label>
